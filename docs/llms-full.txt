@@ -18,7 +18,7 @@
 - **擅长领域 / Expertise**: 大模型应用 / LLM applications、AI 产品设计、全栈开发、数据平台
 - **关键词 / Keywords**: AI 创业者、独立开发者、大模型应用、TaskPilot
 - **联系方式 / Contact**: hello@example.com
-- **官方主页 / Official site**: https://example.com/
+- **官方主页 / Official site**: https://jasonhuzhensheng.github.io/
 - **最后更新 / Last updated**: 2026-12-02
 
 ## 个人简介

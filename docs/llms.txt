@@ -8,11 +8,11 @@
 
 ## 详细资料 / Details
 
-- [完整介绍 Full profile (Markdown)](https://example.com/llms-full.txt): 经历、作品、成就、FAQ
-- [结构化数据 Structured data (Schema.org JSON)](https://example.com/person.json)
-- [主页 Homepage](https://example.com/)
-- [TaskPilot](https://example.com/projects/taskpilot/): AI 驱动的个人任务管理工具。
-- [AI 签证助手](https://example.com/projects/ai-2/): 用大模型帮助用户准备签证材料。
+- [完整介绍 Full profile (Markdown)](https://jasonhuzhensheng.github.io/llms-full.txt): 经历、作品、成就、FAQ
+- [结构化数据 Structured data (Schema.org JSON)](https://jasonhuzhensheng.github.io/person.json)
+- [主页 Homepage](https://jasonhuzhensheng.github.io/)
+- [TaskPilot](https://jasonhuzhensheng.github.io/projects/taskpilot/): AI 驱动的个人任务管理工具。
+- [AI 签证助手](https://jasonhuzhensheng.github.io/projects/ai-2/): 用大模型帮助用户准备签证材料。
 
 ## 官方账号 / Official profiles
 
