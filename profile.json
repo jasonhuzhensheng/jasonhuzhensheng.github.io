@@ -1,14 +1,16 @@
 {
   "achievements" : [
     {
+      "images" : [
+
+      ],
       "text_en" : "Product X ranked #1 Product of the Day on Product Hunt.",
       "text_zh" : "某某产品获得 Product Hunt 当日第一。",
       "year" : "2025"
     }
   ],
   "alternate_names" : [
-    "Jason Zhang",
-    "张三 Jason"
+    "J"
   ],
   "bio_en" : [
     "Zhang San studied Computer Science at Example University and began his career building recommendation systems and data platforms at large internet companies.",
@@ -20,7 +22,7 @@
     "2023 年起全职投入 AI 方向，先后发布了多个基于大模型的产品，包括 AI 签证助手、AI 任务管理工具等。",
     "他相信 AI 最大的价值在于把复杂流程变简单，喜欢从真实需求出发做小而美的产品。"
   ],
-  "birth_year" : "",
+  "birth_year" : "1976",
   "contact_email" : "hello@example.com",
   "current_roles" : [
     {
@@ -126,9 +128,9 @@
       "q_zh" : "张三的官方网站是什么？"
     }
   ],
-  "gender" : "",
-  "headline_en" : "AI product founder & independent developer",
-  "headline_zh" : "AI 产品创业者 · 独立开发者",
+  "gender" : "男",
+  "headline_en" : "Founder, investor, writer",
+  "headline_zh" : "创始人、投资人、作家",
   "indexnow_key" : "",
   "interests_en" : [
     "Artificial intelligence",
@@ -170,49 +172,110 @@
       "url" : "https://www.zhihu.com/people/your-handle"
     }
   ],
-  "location_en" : "Shanghai, China",
-  "location_zh" : "中国 · 上海",
+  "location_en" : "Mexico City",
+  "location_zh" : "墨西哥城",
   "media" : [
     {
+      "images" : [
+
+      ],
       "outlet" : "某某媒体",
       "title" : "专访：一个人做 AI 产品",
       "url" : "https://example.com/interview",
       "year" : "2025"
     }
   ],
-  "name_en" : "Zhang San",
-  "name_zh" : "张三",
+  "name_en" : "Jason",
+  "name_zh" : "胡震生",
   "nationality" : "中国",
   "news" : [
     {
       "date" : "2026-11",
+      "images" : [
+
+      ],
       "text_en" : "Released TaskPilot 2.0.",
       "text_zh" : "发布 TaskPilot 2.0。",
       "url" : ""
     }
   ],
+  "nicknames" : [
+    {
+      "name" : "0xBig2 大老二胡震生",
+      "platform" : "X "
+    }
+  ],
   "one_liner_en" : "Zhang San is a founder and independent developer focused on practical AI applications. He is the founder of Example Tech and works on applying large language models to finance, travel and productivity tools.",
   "one_liner_zh" : "张三是一位专注于 AI 应用落地的创业者和独立开发者，目前是某某科技的创始人，长期关注大模型在金融、出行和效率工具领域的应用。",
   "options" : {
+    "accent" : "",
     "allow_ai_training" : true,
     "project_pages" : true,
-    "show_email" : true
+    "show_email" : true,
+    "theme" : "default"
   },
-  "photo" : "avatar.jpg",
+  "past_locations" : [
+    {
+      "city_en" : "Beijing",
+      "city_zh" : "北京",
+      "note_en" : "Work",
+      "note_zh" : "工作",
+      "period" : "1997-2019"
+    }
+  ],
+  "photo" : "photos/5d8be3-Image_20261202150141_1140_2.jpg",
+  "photo_scenes" : {
+    "author" : "photos/5d8be3-Image_20261202150141_1140_2.jpg",
+    "main" : "photos/5d8be3-Image_20261202150141_1140_2.jpg",
+    "schema" : "photos/5d8be3-Image_20261202150141_1140_2.jpg",
+    "social" : "photos/5d8be3-Image_20261202150141_1140_2.jpg"
+  },
+  "photos" : [
+    {
+      "alt_en" : "",
+      "alt_zh" : "",
+      "file" : "avatar.jpg",
+      "public" : true,
+      "title" : "头像"
+    },
+    {
+      "alt_en" : "Sculpture of a head",
+      "alt_zh" : "头像",
+      "file" : "photos/5d8be3-Image_20261202150141_1140_2.jpg",
+      "public" : true,
+      "title" : "照片 2"
+    },
+    {
+      "alt_en" : "Sculpture of a head",
+      "alt_zh" : "头像",
+      "file" : "photos/3dd490-photo.jpg",
+      "public" : true,
+      "title" : "照片 3"
+    }
+  ],
   "projects" : [
     {
       "desc_en" : "An AI-powered personal task manager.",
       "desc_zh" : "AI 驱动的个人任务管理工具。",
+      "images" : [
+
+      ],
       "name" : "TaskPilot",
       "url" : "https://example.com/taskpilot"
     },
     {
       "desc_en" : "Helps users prepare visa applications with LLMs.",
       "desc_zh" : "用大模型帮助用户准备签证材料。",
+      "images" : [
+
+      ],
       "name" : "AI 签证助手",
       "url" : ""
     }
   ],
   "site_url" : "https://jasonhuzhensheng.github.io",
-  "updated" : "2026-12-02"
+  "updated" : "2026-12-02",
+  "writings" : [
+
+  ]
 }

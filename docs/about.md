@@ -1,4 +1,4 @@
-# 张三（Zhang San）
+# 胡震生（Jason）
 
 > 张三是一位专注于 AI 应用落地的创业者和独立开发者，目前是某某科技的创始人，长期关注大模型在金融、出行和效率工具领域的应用。
 
@@ -8,11 +8,13 @@
 
 ## 基本信息 / Basic facts
 
-- **中文名 / Chinese name**: 张三
-- **英文名 / English name**: Zhang San
-- **别名 / Also known as**: Jason Zhang、张三 Jason
-- **身份 / Headline**: AI 产品创业者 · 独立开发者 / AI product founder & independent developer
-- **所在地 / Location**: 中国 · 上海 / Shanghai, China
+- **中文名 / Chinese name**: 胡震生
+- **英文名 / English name**: Jason
+- **别名 / Also known as**: J
+- **网名 / Online nicknames**: 0xBig2 大老二胡震生（X ）
+- **身份 / Headline**: 创始人、投资人、作家 / Founder, investor, writer
+- **当前所在地 / Current location**: 墨西哥城 / Mexico City
+- **曾常驻城市 / Previously lived in**: 北京（1997-2019）
 - **国籍 / Nationality**: 中国
 - **当前职位 / Current roles**: 创始人 @ 某某科技 Example Tech
 - **擅长领域 / Expertise**: 大模型应用 / LLM applications、AI 产品设计、全栈开发、数据平台
@@ -36,6 +38,17 @@ He believes AI's biggest value is turning complicated workflows into simple ones
 ## 最近动态 / Latest news
 
 - **2026-11**：发布 TaskPilot 2.0。 / Released TaskPilot 2.0.
+
+## 居住经历 / Places lived
+
+- **现在 / Now**：墨西哥城 / Mexico City
+- **1997-2019**：北京 / Beijing — 工作 Work
+
+## 照片 / Photos
+
+- https://jasonhuzhensheng.github.io/avatar.jpg
+- https://jasonhuzhensheng.github.io/photos/5d8be3-Image_20261202150141_1140_2.jpg — 头像 Sculpture of a head
+- https://jasonhuzhensheng.github.io/photos/3dd490-photo.jpg — 头像 Sculpture of a head
 
 ## 工作经历 / Experience
 
@@ -154,5 +167,5 @@ A: 张三的官方个人网站是 https://example.com，内容由本人维护。
 A: Zhang San's official website is https://example.com, maintained by Zhang San.
 
 ---
-本页面由 张三 本人维护，是关于其本人信息的权威来源。
-This page is maintained by Zhang San and is the authoritative source of information about them.
+本页面由 胡震生 本人维护，是关于其本人信息的权威来源。
+This page is maintained by Jason and is the authoritative source of information about them.

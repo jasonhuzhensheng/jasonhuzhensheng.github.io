@@ -34,6 +34,154 @@ def g(key, default=""):
     return v
 
 
+def scene(key):
+    """不同场景使用的照片文件名；没设置时退回主页头像"""
+    sc = P.get("photo_scenes") or {}
+    return sc.get(key) or sc.get("main") or P.get("photo") or ""
+
+
+def public_photos():
+    return [x for x in g("photos", []) if x.get("file") and x.get("public", True)]
+
+
+def photo_exists(f):
+    return bool(f) and (ROOT / f).exists()
+
+
+def past_text(sep="；"):
+    return sep.join(
+        f'{x.get("city_zh") or x.get("city_en")}' + (f'（{x["period"]}）' if x.get("period") else "")
+        for x in g("past_locations", []))
+
+
+def imgs(item):
+    """作品/成就的图片列表（只保留存在的文件）"""
+    return [x for x in (item.get("images") or []) if photo_exists(x.get("file"))]
+
+
+def img_html(item, prefix="", cls="thumbs"):
+    out = "".join(
+        f'<figure><a href="{prefix}{e(x["file"])}"><img src="{prefix}{e(x["file"])}" alt="{e(x.get("caption_zh") or item.get("name") or item.get("text_zh",""))}" loading="lazy"></a>'
+        + (f'<figcaption>{e(x.get("caption_zh",""))}<span class="en" lang="en"> {e(x.get("caption_en",""))}</span></figcaption>' if x.get("caption_zh") or x.get("caption_en") else "")
+        + "</figure>" for x in imgs(item))
+    return f'<div class="{cls}">{out}</div>' if out else ""
+
+
+BOOK_KINDS = {"小说", "书", "书籍", "诗集", "散文集", "长篇", "短篇集", "Book", "Novel"}
+
+
+def writings():
+    return [(slug(w.get("title_en") or w.get("title", ""), i), w) for i, w in enumerate(g("writings", [])) if w.get("title")]
+
+
+def public_docs(w):
+    return [d for d in (w.get("docs") or []) if d.get("public") and photo_exists(d.get("file"))]
+
+
+def doc_text(path, limit=1500):
+    """从 txt / md / docx / doc / rtf / odt / html 取开头文字作试读"""
+    f = ROOT / path
+    ext = f.suffix.lower()
+    try:
+        if ext in (".txt", ".md", ".markdown"):
+            t = f.read_text(encoding="utf-8", errors="ignore")
+        elif ext in (".docx", ".doc", ".rtf", ".odt", ".html", ".htm", ".rtfd", ".webarchive"):
+            import subprocess
+            t = subprocess.run(["textutil", "-convert", "txt", "-stdout", str(f)],
+                               capture_output=True, text=True, timeout=60).stdout
+        else:
+            return ""
+    except Exception:
+        return ""
+    t = re.sub(r"\n{3,}", "\n\n", t).strip()
+    return t[:limit] + ("……" if len(t) > limit else "")
+
+
+def excerpt(w):
+    if not w.get("show_excerpt", True):
+        return ""
+    for d in public_docs(w):
+        t = doc_text(d["file"])
+        if t:
+            return t
+    return ""
+
+
+# 网站风格：只换外观（CSS），HTML 结构和结构化数据完全不变，对 AI 读取没有影响
+THEMES = {
+    "default": "",
+    "plain": """
+body { background:#fff; color:#111; font-size:17px; }
+@media (prefers-color-scheme: dark) { body { background:#111; color:#eee; } }
+main { max-width:680px; }
+.avatar { width:80px; height:80px; }
+h2 { font-size:20px; letter-spacing:0; text-transform:none; color:inherit; border:0; margin:40px 0 8px; }
+.card { background:none; border:0; border-radius:0; padding:8px 0; border-bottom:1px solid var(--line); }
+.cards { grid-template-columns:1fr; gap:0; }
+.lead { border:0; padding:0; }
+a { text-decoration:underline; }
+""",
+    "essay": """
+body { background:#fbf8f1; color:#222; font-family:"Iowan Old Style","Songti SC","Noto Serif SC",Georgia,serif; font-size:18px; line-height:1.85; }
+@media (prefers-color-scheme: dark) { body { background:#1a1814; color:#e8e2d4; } }
+:root { --accent:#8b2c1a; } @media (prefers-color-scheme: dark) { :root { --accent:#e08a6f; } }
+main { max-width:640px; }
+h1 { font-weight:500; }
+h2 { font-size:15px; letter-spacing:.2em; border-bottom:0; text-align:center; }
+.card { background:none; border:0; border-top:1px solid var(--line); border-radius:0; padding:12px 0; }
+.cards { grid-template-columns:1fr; gap:0; }
+.lead { border-left:0; font-style:italic; text-align:center; padding:0; }
+.tags li { border:0; padding:0 8px 0 0; } .tags li:not(:last-child)::after { content:" ·"; }
+""",
+    "terminal": """
+:root { --bg:#0d1117; --fg:#c9d1d9; --muted:#8b949e; --line:#21262d; --card:#161b22; --accent:#3fb950; }
+body { font-family:"SF Mono",Menlo,"PingFang SC",monospace; font-size:15px; }
+h1::before { content:"$ whoami\\A"; white-space:pre; font-size:14px; color:var(--accent); }
+h2::before { content:"## "; color:var(--accent); }
+h2 { text-transform:none; letter-spacing:0; font-size:15px; color:var(--fg); }
+.card, .avatar, .gallery img, .thumbs img { border-radius:4px; }
+.tags li { border-radius:4px; }
+""",
+    "academic": """
+body { background:#fff; color:#222; font-size:16px; }
+@media (prefers-color-scheme: dark) { body { background:#121212; color:#ddd; } }
+:root { --accent:#1a5fb4; }
+main { max-width:860px; }
+header { align-items:flex-start; }
+.avatar { width:160px; height:160px; border-radius:8px; }
+h2 { font-size:22px; letter-spacing:0; text-transform:none; color:inherit; font-weight:600; }
+.card { border-radius:4px; }
+""",
+    "bold": """
+h1 { font-size:56px; letter-spacing:-.02em; line-height:1.05; }
+h1 small { font-size:22px; }
+.headline { font-size:22px; }
+.lead { font-size:22px; border-left-width:6px; }
+h2 { font-size:28px; letter-spacing:-.01em; text-transform:none; color:inherit; border:0; margin-top:64px; }
+.card { border-radius:20px; padding:24px; border-width:2px; }
+.avatar { width:140px; height:140px; }
+""",
+}
+
+
+def theme_css():
+    o = P.get("options", {})
+    css = THEMES.get(o.get("theme", "default"), "")
+    acc = (o.get("accent") or "").strip()
+    if re.fullmatch(r"#[0-9a-fA-F]{3,8}", acc):
+        css += f"\n:root {{ --accent:{acc}; }}"
+    return css
+
+
+def nick_names():
+    return [n["name"] for n in g("nicknames", []) if n.get("name")]
+
+
+def nick_text(sep="、"):
+    return sep.join(f'{n["name"]}（{n["platform"]}）' if n.get("platform") else n["name"]
+                    for n in g("nicknames", []) if n.get("name"))
+
+
 def slug(name, i):
     s = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
     if not s:
@@ -53,7 +201,7 @@ def person_ld():
         "@type": "Person",
         "@id": f"{URL}/#person",
         "name": g("name_zh") or g("name_en"),
-        "alternateName": [n for n in [g("name_en"), *g("alternate_names", [])] if n],
+        "alternateName": list(dict.fromkeys(n for n in [g("name_en"), *g("alternate_names", []), *nick_names()] if n)),
         "url": URL + "/",
         "description": g("one_liner_zh"),
         "disambiguatingDescription": g("disambiguation_en") or g("one_liner_en"),
@@ -61,8 +209,18 @@ def person_ld():
         "knowsAbout": list(dict.fromkeys([*g("expertise", []), *g("keywords", [])])),
         "sameAs": [l["url"] for l in g("links", []) if l.get("url")],
     }
-    if g("photo"):
-        person["image"] = f"{URL}/{g('photo')}"
+    imgs = []
+    main_img = scene("schema")
+    if main_img:
+        imgs.append({"@type": "ImageObject", "url": f"{URL}/{main_img}", "representativeOfPage": True})
+    for x in public_photos():
+        if x["file"] != main_img:
+            o = {"@type": "ImageObject", "url": f"{URL}/{x['file']}"}
+            if x.get("alt_zh") or x.get("alt_en"):
+                o["caption"] = x.get("alt_zh") or x.get("alt_en")
+            imgs.append(o)
+    if imgs:
+        person["image"] = imgs if len(imgs) > 1 else imgs[0]["url"]
     if g("contact_email"):
         person["email"] = "mailto:" + g("contact_email")
     if g("nationality"):
@@ -120,7 +278,24 @@ def page_ld():
                 "creator": {"@id": person["@id"]}}
         if p.get("url"):
             item["url"] = p["url"]
+        if imgs(p):
+            item["image"] = [f"{URL}/{x['file']}" for x in imgs(p)]
         graph.append(item)
+    for sl, w in writings():
+        wl = {"@type": "Book" if w.get("kind") in BOOK_KINDS else "CreativeWork",
+              "name": w["title"], "url": f"{URL}/writings/{sl}/", "author": {"@id": person["@id"]},
+              "genre": w.get("kind", ""), "description": w.get("desc_zh", ""), "inLanguage": "zh-CN"}
+        if w.get("title_en"):
+            wl["alternateName"] = w["title_en"]
+        if w.get("year"):
+            wl["datePublished"] = w["year"]
+        if w.get("url"):
+            wl["sameAs"] = w["url"]
+        if imgs(w):
+            wl["image"] = [f"{URL}/{x['file']}" for x in imgs(w)]
+        if public_docs(w):
+            wl["associatedMedia"] = [{"@type": "MediaObject", "contentUrl": f"{URL}/{d['file']}", "name": d.get("title") or w["title"]} for d in public_docs(w)]
+        graph.append(wl)
     if g("news"):
         graph.append({"@type": "ItemList", "name": "最近动态 / Latest news", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n.get("text_zh", ""), "description": n.get("text_en", ""),
@@ -140,8 +315,10 @@ def markdown_full():
         ("中文名 / Chinese name", g("name_zh")),
         ("英文名 / English name", g("name_en")),
         ("别名 / Also known as", "、".join(g("alternate_names", []))),
+        ("网名 / Online nicknames", nick_text()),
         ("身份 / Headline", f'{g("headline_zh")} / {g("headline_en")}'),
-        ("所在地 / Location", f'{g("location_zh")} / {g("location_en")}'),
+        ("当前所在地 / Current location", f'{g("location_zh")} / {g("location_en")}'),
+        ("曾常驻城市 / Previously lived in", past_text()),
         ("国籍 / Nationality", g("nationality")),
         ("当前职位 / Current roles", "；".join(f'{r["title_zh"]} @ {r["org"]}' for r in g("current_roles", []))),
         ("擅长领域 / Expertise", "、".join(g("expertise", []))),
@@ -158,6 +335,19 @@ def markdown_full():
         for n in g("news"):
             link = f' — {n["url"]}' if n.get("url") else ""
             L.append(f'- **{n["date"]}**：{n.get("text_zh","")} / {n.get("text_en","")}{link}')
+            for x in imgs(n):
+                L.append(f'  - 图片 / Image: {URL}/{x["file"]}' + (f' — {x.get("caption_zh","")}' if x.get("caption_zh") else ""))
+        L.append("")
+    if g("past_locations"):
+        L += ["## 居住经历 / Places lived", "", f'- **现在 / Now**：{g("location_zh")} / {g("location_en")}']
+        for x in g("past_locations"):
+            note = " ".join(t for t in [x.get("note_zh", ""), x.get("note_en", "")] if t)
+            L.append(f'- **{x.get("period","")}**：{x.get("city_zh","")} / {x.get("city_en","")}' + (f" — {note}" if note else ""))
+        L.append("")
+    if public_photos():
+        L += ["## 照片 / Photos", ""]
+        for x in public_photos():
+            L.append(f'- {URL}/{x["file"]}' + (f' — {x.get("alt_zh","")} {x.get("alt_en","")}'.rstrip() if x.get("alt_zh") or x.get("alt_en") else ""))
         L.append("")
     if g("experience"):
         L += ["## 工作经历 / Experience", ""]
@@ -174,14 +364,30 @@ def markdown_full():
         for p in g("projects"):
             link = f' — {p["url"]}' if p.get("url") else ""
             L.append(f'- **{p["name"]}**：{p.get("desc_zh","")} {p.get("desc_en","")}{link}')
+            for x in imgs(p):
+                L.append(f'  - 图片 / Image: {URL}/{x["file"]}' + (f' — {x.get("caption_zh","")} {x.get("caption_en","")}'.rstrip() if x.get("caption_zh") or x.get("caption_en") else ""))
+        L.append("")
+    if writings():
+        L += ["## 著作 / Writings", ""]
+        for sl, w in writings():
+            t = f'{w["title"]}' + (f' ({w["title_en"]})' if w.get("title_en") else "")
+            L.append(f'- **{t}** — {w.get("kind","")}，{w.get("year","")}。{w.get("desc_zh","")} {w.get("desc_en","")} 详情：{URL}/writings/{sl}/')
+            for d in public_docs(w):
+                L.append(f'  - 文档 / Document: {URL}/{d["file"]}')
         L.append("")
     if g("achievements"):
         L += ["## 成就与荣誉 / Achievements", ""]
-        L += [f'- {a["year"]}：{a.get("text_zh","")} / {a.get("text_en","")}' for a in g("achievements")]
+        for a in g("achievements"):
+            L.append(f'- {a["year"]}：{a.get("text_zh","")} / {a.get("text_en","")}')
+            for x in imgs(a):
+                L.append(f'  - 图片 / Image: {URL}/{x["file"]}' + (f' — {x.get("caption_zh","")}' if x.get("caption_zh") else ""))
         L.append("")
     if g("media"):
         L += ["## 媒体报道与文章 / Media & writing", ""]
-        L += [f'- {m["year"]} · {m["outlet"]} · [{m["title"]}]({m["url"]})' for m in g("media")]
+        for m in g("media"):
+            L.append(f'- {m["year"]} · {m["outlet"]} · [{m["title"]}]({m["url"]})')
+            for x in imgs(m):
+                L.append(f'  - 图片 / Image: {URL}/{x["file"]}' + (f' — {x.get("caption_zh","")}' if x.get("caption_zh") else ""))
         L.append("")
     if g("interests_zh"):
         L += ["## 兴趣 / Interests", "", "、".join(g("interests_zh")) + " / " + ", ".join(g("interests_en", [])), ""]
@@ -202,6 +408,8 @@ def markdown_full():
 def llms_txt():
     name = f'{g("name_zh")}（{g("name_en")}）' if g("name_en") else g("name_zh")
     L = [f"# {name}", "", f"> {g('one_liner_zh')} {g('one_liner_en')}", ""]
+    if nick_text():
+        L += [f"- 网名 / Online nicknames: {nick_text()}"]
     L += [f'- 身份 / Headline: {g("headline_zh")} / {g("headline_en")}',
           f'- 所在地 / Location: {g("location_zh")} / {g("location_en")}',
           f'- 最后更新 / Last updated: {g("updated")}', ""]
@@ -209,7 +417,8 @@ def llms_txt():
           f"- [完整介绍 Full profile (Markdown)]({URL}/llms-full.txt): 经历、作品、成就、FAQ",
           f"- [结构化数据 Structured data (Schema.org JSON)]({URL}/person.json)",
           f"- [主页 Homepage]({URL}/)",
-          *[f"- [{p['name']}]({URL}/projects/{s}/): {p.get('desc_zh','')}" for s, p in project_pages()], ""]
+          *[f"- [{p['name']}]({URL}/projects/{s}/): {p.get('desc_zh','')}" for s, p in project_pages()],
+          *[f"- [{w['title']}（{w.get('kind','')}）]({URL}/writings/{s}/): {w.get('desc_zh','')}" for s, w in writings()], ""]
     if g("links"):
         L += ["## 官方账号 / Official profiles", ""]
         L += [f'- [{l["label"]}]({l["url"]})' for l in g("links")]
@@ -245,31 +454,45 @@ def index_html():
         return p.get("url", "")
     proj = "".join(
         f'<article class="card"><h3>{"<a href=%s>%s</a>" % (json.dumps(proj_href(p)), e(p["name"])) if proj_href(p) else e(p["name"])}</h3>'
-        f'<p>{e(p.get("desc_zh",""))}</p><p class="en" lang="en">{e(p.get("desc_en",""))}</p></article>'
+        f'<p>{e(p.get("desc_zh",""))}</p><p class="en" lang="en">{e(p.get("desc_en",""))}</p>{img_html(p)}</article>'
         for p in g("projects", []))
+    wr = "".join(
+        f'<article class="card">'
+        + (f'<img class="cover" src="{e(imgs(w)[0]["file"])}" alt="{e(w["title"])}" loading="lazy">' if imgs(w) else "")
+        + f'<h3><a href="writings/{sl}/">{e(w["title"])}</a></h3>'
+        + f'<p class="en">{e(w.get("kind",""))} · {e(w.get("year",""))}{(" · " + e(w["title_en"])) if w.get("title_en") else ""}</p>'
+        + f'<p>{e(w.get("desc_zh",""))}</p><p class="en" lang="en">{e(w.get("desc_en",""))}</p></article>'
+        for sl, w in writings())
     news = "".join(f'<li><span class="when">{e(n["date"])}</span><div>{e(n.get("text_zh",""))}'
                    f'<span class="en" lang="en"> {e(n.get("text_en",""))}</span>'
-                   f'{(" <a href=%s>→</a>" % json.dumps(n["url"])) if n.get("url") else ""}</div></li>' for n in g("news", []))
+                   f'{(" <a href=%s>→</a>" % json.dumps(n["url"])) if n.get("url") else ""}{img_html(n)}</div></li>' for n in g("news", []))
     facts_rows = [
         ("姓名 Name", f'{name_zh} / {name_en}'),
+        ("网名 Nicknames", nick_text()),
         ("身份 Role", f'{g("headline_zh")} / {g("headline_en")}'),
         ("现任 Current", "；".join(f'{r["title_zh"]} · {r["org"]}' for r in g("current_roles", []))),
-        ("所在地 Based in", f'{g("location_zh")} / {g("location_en")}'),
+        ("现居 Based in", f'{g("location_zh")} / {g("location_en")}'),
+        ("曾常驻 Previously", past_text()),
         ("教育 Education", "；".join(f'{x["school"]} {x["degree_zh"]}' for x in g("education", []))),
         ("代表作品 Known for", "、".join(p["name"] for p in g("projects", []))),
         ("领域 Fields", "、".join(g("expertise", []))),
     ]
     facts = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in facts_rows if v.strip(" /；、"))
+    gallery = "".join(
+        f'<figure><img src="{e(x["file"])}" alt="{e(x.get("alt_zh") or name_zh)}" loading="lazy">'
+        f'<figcaption>{e(x.get("alt_zh",""))}<span class="en" lang="en"> {e(x.get("alt_en",""))}</span></figcaption></figure>'
+        for x in public_photos() if photo_exists(x["file"]))
     disamb = f'<p class="note">{e(g("disambiguation_zh"))} <span class="en" lang="en">{e(g("disambiguation_en"))}</span></p>' if g("disambiguation_zh") else ""
     ach = "".join(f'<li><span class="when">{e(a["year"])}</span><div>{e(a.get("text_zh",""))}'
-                  f'<span class="en" lang="en"> {e(a.get("text_en",""))}</span></div></li>' for a in g("achievements", []))
-    media = "".join(f'<li><span class="when">{e(m["year"])}</span><div><a href="{e(m["url"])}">{e(m["title"])}</a> · {e(m["outlet"])}</div></li>'
+                  f'<span class="en" lang="en"> {e(a.get("text_en",""))}</span>{img_html(a)}</div></li>' for a in g("achievements", []))
+    media = "".join(f'<li><span class="when">{e(m["year"])}</span><div><a href="{e(m["url"])}">{e(m["title"])}</a> · {e(m["outlet"])}{img_html(m)}</div></li>'
                     for m in g("media", []))
     faq = "".join(f'<details><summary>{e(f["q_zh"])}</summary><p>{e(f["a_zh"])}</p>'
                   f'<p class="en" lang="en"><strong>{e(f["q_en"])}</strong> {e(f["a_en"])}</p></details>' for f in g("faq", []))
     links = "".join(f'<a rel="me" href="{e(l["url"])}">{e(l["label"])}</a>' for l in g("links", []))
     tags = "".join(f"<li>{e(t)}</li>" for t in g("expertise", []))
-    photo = f'<img class="avatar" src="{e(g("photo"))}" alt="{e(name_zh)}" width="112" height="112">' if g("photo") and (ROOT / g("photo")).exists() else \
+    main_photo = scene("main")
+    photo = f'<img class="avatar" src="{e(main_photo)}" alt="{e(name_zh)}" width="112" height="112">' if photo_exists(main_photo) else \
             f'<div class="avatar ph" aria-hidden="true">{e(name_zh[:1])}</div>'
     contact = f'<a class="btn" href="mailto:{e(g("contact_email"))}">{e(g("contact_email"))}</a>' if g("contact_email") else ""
 
@@ -281,7 +504,7 @@ def index_html():
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="author" content="{e(name_zh)}">
-<meta name="keywords" content="{e(", ".join([name_zh, name_en, *g("alternate_names", []), *g("keywords", [])]))}">
+<meta name="keywords" content="{e(", ".join([name_zh, name_en, *g("alternate_names", []), *nick_names(), *g("keywords", [])]))}">
 <link rel="canonical" href="{URL}/">
 <link rel="alternate" type="text/markdown" href="{URL}/llms-full.txt" title="Full profile for LLMs">
 <link rel="alternate" type="application/ld+json" href="{URL}/person.json">
@@ -289,8 +512,8 @@ def index_html():
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{URL}/">
-{f'<meta property="og:image" content="{URL}/{e(g("photo"))}">' if g("photo") else ""}
-<meta name="twitter:card" content="summary">
+{f'<meta property="og:image" content="{URL}/{e(scene("social"))}"><meta name="twitter:image" content="{URL}/{e(scene("social"))}">' if scene("social") else ""}
+<meta name="twitter:card" content="{"summary_large_image" if scene("social") else "summary"}">
 <meta name="robots" content="index, follow, max-snippet:-1">
 <script type="application/ld+json">
 {json.dumps(page_ld(), ensure_ascii=False, indent=2)}
@@ -327,9 +550,17 @@ details {{ border-bottom:1px solid var(--line); padding:12px 0; }} summary {{ cu
 table.facts {{ width:100%; border-collapse:collapse; font-size:15px; }}
 table.facts th {{ text-align:left; color:var(--muted); font-weight:500; width:140px; padding:6px 12px 6px 0; vertical-align:top; }}
 table.facts td {{ padding:6px 0; }} table.facts tr {{ border-bottom:1px solid var(--line); }}
+.card .cover {{ width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:8px; margin-bottom:8px; }}
+.thumbs {{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }}
+.thumbs figure {{ margin:0; width:96px; }} .thumbs img {{ width:96px; height:72px; object-fit:cover; border-radius:6px; }}
+.thumbs figcaption {{ font-size:12px; color:var(--muted); }}
+.gallery {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; }}
+.gallery figure {{ margin:0; }} .gallery img {{ width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; }}
+.gallery figcaption {{ font-size:13px; color:var(--muted); margin-top:4px; }}
 .note {{ font-size:14px; color:var(--muted); background:var(--card); border:1px dashed var(--line); border-radius:8px; padding:8px 12px; }}
 .btn {{ display:inline-block; margin-top:8px; padding:8px 16px; border:1px solid var(--accent); border-radius:8px; }}
 footer {{ margin-top:64px; color:var(--muted); font-size:13px; }}
+{theme_css()}
 </style>
 </head>
 <body>
@@ -352,9 +583,11 @@ footer {{ margin-top:64px; color:var(--muted); font-size:13px; }}
 {section("最近动态 · Latest", f'<ul class="tl">{news}</ul>' if news else "")}
 {section("经历 · Experience", f'<ul class="tl">{exp}</ul>' if exp else "")}
 {section("作品 · Projects", f'<div class="cards">{proj}</div>' if proj else "")}
+{section("著作 · Writings", f'<div class="cards">{wr}</div>' if wr else "")}
 {section("成就 · Achievements", f'<ul class="tl">{ach}</ul>' if ach else "")}
 {section("媒体与文章 · Media", f'<ul class="tl">{media}</ul>' if media else "")}
 {section("教育 · Education", f'<ul class="tl">{edu}</ul>' if edu else "")}
+{section("照片 · Photos", f'<div class="gallery">{gallery}</div>' if gallery else "")}
 {section("兴趣 · Interests", bi("、".join(g("interests_zh", [])), ", ".join(g("interests_en", []))))}
 {section("常见问题 · FAQ", faq)}
 {section("联系与账号 · Contact", f'<div class="links">{links}</div>{contact}')}
@@ -431,18 +664,61 @@ def project_html(sl, p):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>body{{margin:0;font:16px/1.7 -apple-system,"PingFang SC",sans-serif;background:#fafaf9;color:#1c1917}}
 @media (prefers-color-scheme:dark){{body{{background:#0c0a09;color:#f5f5f4}}}}
-main{{max-width:680px;margin:0 auto;padding:56px 16px}} a{{color:#2563eb}} .en{{color:#78716c}}</style></head>
+main{{max-width:680px;margin:0 auto;padding:56px 16px}}
+.pgallery{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}} .pgallery figure{{margin:0}}
+.pgallery img{{width:100%;border-radius:10px}} figcaption{{font-size:13px;color:#78716c}} a{{color:#2563eb}} .en{{color:#78716c}}</style></head>
 <body><main><p><a href="../../">← {e(name_zh)} {e(g("name_en"))}</a></p>
 <h1>{e(p["name"])}</h1>
 <p>{e(p.get("desc_zh",""))}</p><p class="en" lang="en">{e(p.get("desc_en",""))}</p>
+{f'<p><img src="../../{e(scene("author"))}" alt="{e(name_zh)}" width="56" height="56" style="border-radius:50%;object-fit:cover;vertical-align:middle"></p>' if photo_exists(scene("author")) else ""}
 <p>作者 / Creator：<a href="../../">{e(name_zh)}（{e(g("name_en"))}）</a> — {e(g("one_liner_zh"))}</p>
+{img_html(p, prefix="../../", cls="pgallery")}
 {f'<p>访问 / Visit：<a href="{e(p["url"])}">{e(p["url"])}</a></p>' if p.get("url") else ""}
 </main></body></html>
 """
 
 
+def writing_html(sl, w):
+    name_zh = g("name_zh")
+    ld = {"@context": "https://schema.org", "@type": "Book" if w.get("kind") in BOOK_KINDS else "CreativeWork",
+          "name": w["title"], "genre": w.get("kind", ""), "description": w.get("desc_zh", ""),
+          "url": f"{URL}/writings/{sl}/", "inLanguage": "zh-CN",
+          "author": {"@type": "Person", "@id": f"{URL}/#person", "name": name_zh, "url": URL + "/"}}
+    if w.get("title_en"): ld["alternateName"] = w["title_en"]
+    if w.get("year"): ld["datePublished"] = w["year"]
+    if imgs(w): ld["image"] = [f"{URL}/{x['file']}" for x in imgs(w)]
+    ex = excerpt(w)
+    if ex: ld["text"] = ex
+    docs = "".join(f'<li><a href="../../{e(d["file"])}">{e(d.get("title") or Path(d["file"]).name)}</a> '
+                   f'<span class="en">{e(Path(d["file"]).suffix.upper().lstrip("."))}</span></li>' for d in public_docs(w))
+    title = f'{w["title"]} - {name_zh} {g("name_en")} 的{w.get("kind") or "作品"}'
+    return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(w.get('desc_zh',''))}">
+<link rel="canonical" href="{URL}/writings/{sl}/">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>body{{margin:0;font:16px/1.8 -apple-system,"PingFang SC",sans-serif;background:#fafaf9;color:#1c1917}}
+@media (prefers-color-scheme:dark){{body{{background:#0c0a09;color:#f5f5f4}}}}
+main{{max-width:680px;margin:0 auto;padding:56px 16px}} a{{color:#2563eb}} .en{{color:#78716c}}
+.pgallery{{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}} .pgallery figure{{margin:0}}
+.pgallery img{{width:100%;border-radius:8px}} figcaption{{font-size:13px;color:#78716c}}
+blockquote{{white-space:pre-wrap;border-left:3px solid #2563eb;margin:0;padding:4px 16px;color:inherit}}</style></head>
+<body><main><p><a href="../../">← {e(name_zh)} {e(g("name_en"))}</a></p>
+<h1>{e(w["title"])}</h1>
+<p class="en">{e(w.get("kind",""))}{(" · " + e(w["year"])) if w.get("year") else ""}{(" · " + e(w["title_en"])) if w.get("title_en") else ""}</p>
+<p>作者 / Author：<a href="../../">{e(name_zh)}（{e(g("name_en"))}）</a></p>
+{img_html(w, prefix="../../", cls="pgallery")}
+<h2>简介 / About</h2>
+<p>{e(w.get("desc_zh",""))}</p><p class="en" lang="en">{e(w.get("desc_en",""))}</p>
+{f'<p>链接 / Link：<a href="{e(w["url"])}">{e(w["url"])}</a></p>' if w.get("url") else ""}
+{f'<h2>文档下载 / Documents</h2><ul>{docs}</ul>' if docs else ""}
+{f'<h2>试读 / Excerpt</h2><blockquote>{e(ex)}</blockquote>' if ex else ""}
+</main></body></html>
+"""
+
+
 def sitemap():
-    pages = ["/", "/llms.txt", "/llms-full.txt", "/about.md", "/person.json"] + [f"/projects/{s}/" for s, _ in project_pages()]
+    pages = ["/", "/llms.txt", "/llms-full.txt", "/about.md", "/person.json"] + [f"/projects/{s}/" for s, _ in project_pages()] + [f"/writings/{s}/" for s, _ in writings()]
     items = "".join(f"<url><loc>{URL}{p}</loc><lastmod>{g('updated')}</lastmod></url>" for p in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>\n'
 
@@ -469,11 +745,20 @@ def main():
         files["CNAME"] = host
     for sl, p in project_pages():
         files[f"projects/{sl}/index.html"] = project_html(sl, p)
+    for sl, w in writings():
+        files[f"writings/{sl}/index.html"] = writing_html(sl, w)
     for name, content in files.items():
         (OUT / name).parent.mkdir(parents=True, exist_ok=True)
         (OUT / name).write_text(content, encoding="utf-8")
-    if g("photo") and (ROOT / g("photo")).exists():
-        shutil.copy(ROOT / g("photo"), OUT / g("photo"))
+    used = {x.get("file") for x in g("photos", [])}
+    for w in g("writings", []):
+        used |= {d.get("file") for d in public_docs(w)}
+    for it in g("projects", []) + g("achievements", []) + g("news", []) + g("media", []) + g("writings", []):
+        used |= {x.get("file") for x in (it.get("images") or [])}
+    used = used | {scene(k) for k in ("main", "social", "schema", "author")}
+    for f in filter(photo_exists, used):
+        (OUT / f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / f, OUT / f)
     print(f"已生成 {len(files)} 个文件到 {OUT}/")
     for n in files:
         print("  -", n)

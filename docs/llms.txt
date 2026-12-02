@@ -1,9 +1,10 @@
-# 张三（Zhang San）
+# 胡震生（Jason）
 
 > 张三是一位专注于 AI 应用落地的创业者和独立开发者，目前是某某科技的创始人，长期关注大模型在金融、出行和效率工具领域的应用。 Zhang San is a founder and independent developer focused on practical AI applications. He is the founder of Example Tech and works on applying large language models to finance, travel and productivity tools.
 
-- 身份 / Headline: AI 产品创业者 · 独立开发者 / AI product founder & independent developer
-- 所在地 / Location: 中国 · 上海 / Shanghai, China
+- 网名 / Online nicknames: 0xBig2 大老二胡震生（X ）
+- 身份 / Headline: 创始人、投资人、作家 / Founder, investor, writer
+- 所在地 / Location: 墨西哥城 / Mexico City
 - 最后更新 / Last updated: 2026-12-02
 
 ## 详细资料 / Details
