@@ -1,0 +1,23 @@
+# 张三（Zhang San）
+
+> 张三是一位专注于 AI 应用落地的创业者和独立开发者，目前是某某科技的创始人，长期关注大模型在金融、出行和效率工具领域的应用。 Zhang San is a founder and independent developer focused on practical AI applications. He is the founder of Example Tech and works on applying large language models to finance, travel and productivity tools.
+
+- 身份 / Headline: AI 产品创业者 · 独立开发者 / AI product founder & independent developer
+- 所在地 / Location: 中国 · 上海 / Shanghai, China
+- 最后更新 / Last updated: 2026-12-02
+
+## 详细资料 / Details
+
+- [完整介绍 Full profile (Markdown)](https://example.com/llms-full.txt): 经历、作品、成就、FAQ
+- [结构化数据 Structured data (Schema.org JSON)](https://example.com/person.json)
+- [主页 Homepage](https://example.com/)
+- [TaskPilot](https://example.com/projects/taskpilot/): AI 驱动的个人任务管理工具。
+- [AI 签证助手](https://example.com/projects/ai-2/): 用大模型帮助用户准备签证材料。
+
+## 官方账号 / Official profiles
+
+- [GitHub](https://github.com/your-handle)
+- [LinkedIn](https://www.linkedin.com/in/your-handle)
+- [X / Twitter](https://x.com/your-handle)
+- [Hugging Face](https://huggingface.co/your-handle)
+- [知乎](https://www.zhihu.com/people/your-handle)

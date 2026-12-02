@@ -1,0 +1,55 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://example.com/#person",
+  "name": "张三",
+  "alternateName": [
+    "Zhang San",
+    "Jason Zhang",
+    "张三 Jason"
+  ],
+  "url": "https://example.com/",
+  "description": "张三是一位专注于 AI 应用落地的创业者和独立开发者，目前是某某科技的创始人，长期关注大模型在金融、出行和效率工具领域的应用。",
+  "disambiguatingDescription": "This page is about Zhang San the AI founder, not other people with the same name.",
+  "jobTitle": "AI 产品创业者 · 独立开发者",
+  "knowsAbout": [
+    "大模型应用 / LLM applications",
+    "AI 产品设计",
+    "全栈开发",
+    "数据平台",
+    "AI 创业者",
+    "独立开发者",
+    "大模型应用",
+    "TaskPilot"
+  ],
+  "sameAs": [
+    "https://github.com/your-handle",
+    "https://www.linkedin.com/in/your-handle",
+    "https://x.com/your-handle",
+    "https://huggingface.co/your-handle",
+    "https://www.zhihu.com/people/your-handle"
+  ],
+  "image": "https://example.com/avatar.jpg",
+  "email": "mailto:hello@example.com",
+  "nationality": "中国",
+  "homeLocation": {
+    "@type": "Place",
+    "name": "Shanghai, China"
+  },
+  "worksFor": [
+    {
+      "@type": "Organization",
+      "name": "某某科技 Example Tech",
+      "url": "https://example.com/company"
+    }
+  ],
+  "alumniOf": [
+    {
+      "@type": "EducationalOrganization",
+      "name": "某某大学 Example University"
+    }
+  ],
+  "award": [
+    "2025 某某产品获得 Product Hunt 当日第一。"
+  ]
+}

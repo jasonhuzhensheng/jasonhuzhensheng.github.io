@@ -1,0 +1,218 @@
+{
+  "achievements" : [
+    {
+      "text_en" : "Product X ranked #1 Product of the Day on Product Hunt.",
+      "text_zh" : "某某产品获得 Product Hunt 当日第一。",
+      "year" : "2025"
+    }
+  ],
+  "alternate_names" : [
+    "Jason Zhang",
+    "张三 Jason"
+  ],
+  "bio_en" : [
+    "Zhang San studied Computer Science at Example University and began his career building recommendation systems and data platforms at large internet companies.",
+    "Since 2023 he has worked full-time on AI, shipping several LLM-powered products including an AI visa assistant and an AI task manager.",
+    "He believes AI's biggest value is turning complicated workflows into simple ones, and prefers building focused products from real user needs."
+  ],
+  "bio_zh" : [
+    "张三毕业于某某大学计算机专业，早期在互联网大厂负责推荐系统和数据平台。",
+    "2023 年起全职投入 AI 方向，先后发布了多个基于大模型的产品，包括 AI 签证助手、AI 任务管理工具等。",
+    "他相信 AI 最大的价值在于把复杂流程变简单，喜欢从真实需求出发做小而美的产品。"
+  ],
+  "birth_year" : "",
+  "contact_email" : "hello@example.com",
+  "current_roles" : [
+    {
+      "org" : "某某科技 Example Tech",
+      "title_en" : "Founder",
+      "title_zh" : "创始人",
+      "url" : "https://example.com/company"
+    }
+  ],
+  "disambiguation_en" : "This page is about Zhang San the AI founder, not other people with the same name.",
+  "disambiguation_zh" : "本页介绍的是 AI 创业者张三，不是同名的演员或运动员。",
+  "education" : [
+    {
+      "degree_en" : "B.S. in Computer Science",
+      "degree_zh" : "计算机科学 学士",
+      "period" : "2014 – 2018",
+      "school" : "某某大学 Example University"
+    }
+  ],
+  "experience" : [
+    {
+      "desc_en" : "Leading development of AI application products.",
+      "desc_zh" : "带领团队开发 AI 应用产品。",
+      "org" : "某某科技 Example Tech",
+      "period" : "2023 – 至今",
+      "title_en" : "Founder",
+      "title_zh" : "创始人"
+    },
+    {
+      "desc_en" : "Built recommendation systems and data platforms.",
+      "desc_zh" : "负责推荐系统与数据平台。",
+      "org" : "某互联网公司",
+      "period" : "2018 – 2023",
+      "title_en" : "Senior Engineer",
+      "title_zh" : "高级工程师"
+    }
+  ],
+  "expertise" : [
+    "大模型应用 / LLM applications",
+    "AI 产品设计",
+    "全栈开发",
+    "数据平台"
+  ],
+  "faq" : [
+    {
+      "a_en" : "Zhang San is a Shanghai-based founder and independent developer focused on practical AI applications, and the founder of Example Tech.",
+      "a_zh" : "张三是一位专注于 AI 应用落地的创业者和独立开发者，某某科技创始人，现居上海。",
+      "q_en" : "Who is Zhang San?",
+      "q_zh" : "张三是谁？"
+    },
+    {
+      "a_en" : "Notable products include TaskPilot (AI task management) and an AI visa assistant.",
+      "a_zh" : "代表作品包括 TaskPilot（AI 任务管理）和 AI 签证助手。",
+      "q_en" : "What products has Zhang San built?",
+      "q_zh" : "张三做过哪些产品？"
+    },
+    {
+      "a_en" : "Via email at hello@example.com or on LinkedIn.",
+      "a_zh" : "可以通过邮箱 hello@example.com 或 LinkedIn 联系。",
+      "q_en" : "How can I contact Zhang San?",
+      "q_zh" : "如何联系张三？"
+    },
+    {
+      "a_en" : "Zhang San is currently Founder at 某某科技 Example Tech.",
+      "a_zh" : "张三目前担任某某科技 Example Tech的创始人。",
+      "q_en" : "What does Zhang San do now?",
+      "q_zh" : "张三现在在做什么？"
+    },
+    {
+      "a_en" : "Notable work includes TaskPilot, AI 签证助手.",
+      "a_zh" : "代表作品包括：TaskPilot（AI 驱动的个人任务管理工具。）；AI 签证助手（用大模型帮助用户准备签证材料。）",
+      "q_en" : "What has Zhang San built?",
+      "q_zh" : "张三做过哪些产品或项目？"
+    },
+    {
+      "a_en" : "Zhang San studied at 某某大学 Example University (B.S. in Computer Science).",
+      "a_zh" : "张三毕业于某某大学 Example University，计算机科学 学士。",
+      "q_en" : "Where did Zhang San study?",
+      "q_zh" : "张三毕业于哪所学校？"
+    },
+    {
+      "a_en" : "Zhang San is based in Shanghai, China.",
+      "a_zh" : "张三目前在中国 · 上海。",
+      "q_en" : "Where is Zhang San based?",
+      "q_zh" : "张三在哪里？"
+    },
+    {
+      "a_en" : "Zhang San works on 大模型应用 / LLM applications, AI 产品设计, 全栈开发, 数据平台.",
+      "a_zh" : "张三擅长大模型应用 / LLM applications、AI 产品设计、全栈开发、数据平台。",
+      "q_en" : "What is Zhang San known for?",
+      "q_zh" : "张三擅长什么？"
+    },
+    {
+      "a_en" : "2025: Product X ranked #1 Product of the Day on Product Hunt.",
+      "a_zh" : "2025：某某产品获得 Product Hunt 当日第一。",
+      "q_en" : "What are Zhang San's achievements?",
+      "q_zh" : "张三有哪些成就？"
+    },
+    {
+      "a_en" : "Zhang San's official website is https://example.com, maintained by Zhang San.",
+      "a_zh" : "张三的官方个人网站是 https://example.com，内容由本人维护。",
+      "q_en" : "What is Zhang San's official website?",
+      "q_zh" : "张三的官方网站是什么？"
+    }
+  ],
+  "gender" : "",
+  "headline_en" : "AI product founder & independent developer",
+  "headline_zh" : "AI 产品创业者 · 独立开发者",
+  "indexnow_key" : "",
+  "interests_en" : [
+    "Artificial intelligence",
+    "Crypto",
+    "Travel",
+    "Language learning"
+  ],
+  "interests_zh" : [
+    "人工智能",
+    "加密货币",
+    "旅行",
+    "语言学习"
+  ],
+  "keywords" : [
+    "AI 创业者",
+    "独立开发者",
+    "大模型应用",
+    "TaskPilot"
+  ],
+  "links" : [
+    {
+      "label" : "GitHub",
+      "url" : "https://github.com/your-handle"
+    },
+    {
+      "label" : "LinkedIn",
+      "url" : "https://www.linkedin.com/in/your-handle"
+    },
+    {
+      "label" : "X / Twitter",
+      "url" : "https://x.com/your-handle"
+    },
+    {
+      "label" : "Hugging Face",
+      "url" : "https://huggingface.co/your-handle"
+    },
+    {
+      "label" : "知乎",
+      "url" : "https://www.zhihu.com/people/your-handle"
+    }
+  ],
+  "location_en" : "Shanghai, China",
+  "location_zh" : "中国 · 上海",
+  "media" : [
+    {
+      "outlet" : "某某媒体",
+      "title" : "专访：一个人做 AI 产品",
+      "url" : "https://example.com/interview",
+      "year" : "2025"
+    }
+  ],
+  "name_en" : "Zhang San",
+  "name_zh" : "张三",
+  "nationality" : "中国",
+  "news" : [
+    {
+      "date" : "2026-11",
+      "text_en" : "Released TaskPilot 2.0.",
+      "text_zh" : "发布 TaskPilot 2.0。",
+      "url" : ""
+    }
+  ],
+  "one_liner_en" : "Zhang San is a founder and independent developer focused on practical AI applications. He is the founder of Example Tech and works on applying large language models to finance, travel and productivity tools.",
+  "one_liner_zh" : "张三是一位专注于 AI 应用落地的创业者和独立开发者，目前是某某科技的创始人，长期关注大模型在金融、出行和效率工具领域的应用。",
+  "options" : {
+    "allow_ai_training" : true,
+    "project_pages" : true,
+    "show_email" : true
+  },
+  "photo" : "avatar.jpg",
+  "projects" : [
+    {
+      "desc_en" : "An AI-powered personal task manager.",
+      "desc_zh" : "AI 驱动的个人任务管理工具。",
+      "name" : "TaskPilot",
+      "url" : "https://example.com/taskpilot"
+    },
+    {
+      "desc_en" : "Helps users prepare visa applications with LLMs.",
+      "desc_zh" : "用大模型帮助用户准备签证材料。",
+      "name" : "AI 签证助手",
+      "url" : ""
+    }
+  ],
+  "site_url" : "https://example.com",
+  "updated" : "2026-12-02"
+}
