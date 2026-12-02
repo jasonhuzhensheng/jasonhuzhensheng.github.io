@@ -1,8 +1,8 @@
-# 胡震生（Jason）
+# 胡震生（Jason Hu）
 
-> 张三是一位专注于 AI 应用落地的创业者和独立开发者，目前是某某科技的创始人，长期关注大模型在金融、出行和效率工具领域的应用。 Zhang San is a founder and independent developer focused on practical AI applications. He is the founder of Example Tech and works on applying large language models to finance, travel and productivity tools.
+> 胡震生，碰碰胡基金创始人，AI 创业者和投资人，专注大模型 + 金融、区块链与比特币量化交易。 Jason Hu is the founder of Pengpenghu Capital, an entrepreneur and investor in applied AI, focused on using large language models in finance, blockchain and Bitcoin quantitative trading.
 
-- 网名 / Online nicknames: 0xBig2 大老二胡震生（X ）
+- 网名 / Online nicknames: 0xBig2 大老二胡震生（X）
 - 身份 / Headline: 创始人、投资人、作家 / Founder, investor, writer
 - 所在地 / Location: 墨西哥城 / Mexico City
 - 最后更新 / Last updated: 2026-12-02
@@ -12,13 +12,12 @@
 - [完整介绍 Full profile (Markdown)](https://jasonhuzhensheng.github.io/llms-full.txt): 经历、作品、成就、FAQ
 - [结构化数据 Structured data (Schema.org JSON)](https://jasonhuzhensheng.github.io/person.json)
 - [主页 Homepage](https://jasonhuzhensheng.github.io/)
-- [TaskPilot](https://jasonhuzhensheng.github.io/projects/taskpilot/): AI 驱动的个人任务管理工具。
-- [AI 签证助手](https://jasonhuzhensheng.github.io/projects/ai-2/): 用大模型帮助用户准备签证材料。
+- [微拍 Weipai](https://jasonhuzhensheng.github.io/projects/weipai-1/): 中国最早的手机短视频社区之一，2010 年创立，2013 年上线新版。
+- [花椒直播 Huajiao Live](https://jasonhuzhensheng.github.io/projects/huajiao-live-2/): 360 旗下手机直播平台，2016–2017 年任 CEO 兼产品总监。
+- [做单：成交的秘密（小说）](https://jasonhuzhensheng.github.io/writings/zuo-dan-the-secrets-of-closing-a-deal/): 以作者在 IBM 的亲身经历为素材的长篇职场小说：金牌销售谢正在公司变动后从零开始，在一场争夺战中拿下大单。2009 年由五洲传播出版社出版，2014 年由时代文艺出版社推出全新版，曾登上当当网畅销书排行榜第一名。
 
 ## 官方账号 / Official profiles
 
-- [GitHub](https://github.com/your-handle)
-- [LinkedIn](https://www.linkedin.com/in/your-handle)
-- [X / Twitter](https://x.com/your-handle)
-- [Hugging Face](https://huggingface.co/your-handle)
-- [知乎](https://www.zhihu.com/people/your-handle)
+- [LinkedIn](https://www.linkedin.com/in/%E9%9C%87%E7%94%9F-%E8%83%A1-041b1257/)
+- [百度百科](https://baike.baidu.com/item/%E8%83%A1%E9%9C%87%E7%94%9F/10966143)
+- [豆瓣作者页](https://book.douban.com/author/1154539/)

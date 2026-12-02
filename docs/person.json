@@ -4,30 +4,36 @@
   "@id": "https://jasonhuzhensheng.github.io/#person",
   "name": "胡震生",
   "alternateName": [
-    "Jason",
+    "Jason Hu",
     "J",
+    "Jason",
     "0xBig2 大老二胡震生"
   ],
   "url": "https://jasonhuzhensheng.github.io/",
-  "description": "张三是一位专注于 AI 应用落地的创业者和独立开发者，目前是某某科技的创始人，长期关注大模型在金融、出行和效率工具领域的应用。",
-  "disambiguatingDescription": "This page is about Zhang San the AI founder, not other people with the same name.",
+  "description": "胡震生，碰碰胡基金创始人，AI 创业者和投资人，专注大模型 + 金融、区块链与比特币量化交易。",
+  "disambiguatingDescription": "This page is about Jason Hu (胡震生, online name 0xBig2), born 1976, Yanshan University class of 1997: author of the novel \"Zuo Dan\", founder of Weipai, former CEO of Huajiao Live and founder of Pengpenghu Capital.",
   "jobTitle": "创始人、投资人、作家",
   "knowsAbout": [
     "大模型应用 / LLM applications",
-    "AI 产品设计",
-    "全栈开发",
-    "数据平台",
-    "AI 创业者",
-    "独立开发者",
-    "大模型应用",
-    "TaskPilot"
+    "金融科技 / Fintech",
+    "区块链 / Blockchain",
+    "比特币量化交易 / Bitcoin quant trading",
+    "短视频与直播产品",
+    "企业级销售",
+    "职场小说创作",
+    "胡震生",
+    "Jason Hu",
+    "碰碰胡基金",
+    "Pengpenghu Capital",
+    "做单",
+    "微拍",
+    "花椒直播",
+    "0xBig2"
   ],
   "sameAs": [
-    "https://github.com/your-handle",
-    "https://www.linkedin.com/in/your-handle",
-    "https://x.com/your-handle",
-    "https://huggingface.co/your-handle",
-    "https://www.zhihu.com/people/your-handle"
+    "https://www.linkedin.com/in/%E9%9C%87%E7%94%9F-%E8%83%A1-041b1257/",
+    "https://baike.baidu.com/item/%E8%83%A1%E9%9C%87%E7%94%9F/10966143",
+    "https://book.douban.com/author/1154539/"
   ],
   "image": [
     {
@@ -37,15 +43,10 @@
     },
     {
       "@type": "ImageObject",
-      "url": "https://jasonhuzhensheng.github.io/avatar.jpg"
-    },
-    {
-      "@type": "ImageObject",
       "url": "https://jasonhuzhensheng.github.io/photos/3dd490-photo.jpg",
-      "caption": "头像"
+      "caption": "胡震生生活照"
     }
   ],
-  "email": "mailto:hello@example.com",
   "nationality": "中国",
   "homeLocation": {
     "@type": "Place",
@@ -56,17 +57,18 @@
   "worksFor": [
     {
       "@type": "Organization",
-      "name": "某某科技 Example Tech",
-      "url": "https://example.com/company"
+      "name": "碰碰胡基金 Pengpenghu Capital"
     }
   ],
   "alumniOf": [
     {
       "@type": "EducationalOrganization",
-      "name": "某某大学 Example University"
+      "name": "燕山大学 Yanshan University"
     }
   ],
   "award": [
-    "2025 某某产品获得 Product Hunt 当日第一。"
+    "2009 当选《摩登绅士 Mr. modern》杂志「50 大亚洲摩登绅士」，同届当选者包括柳井正、林怀民、马未都、吴晓波、梁文道等。",
+    "2009 职场小说《做单：成交的秘密》登上当当网畅销书排行榜第一名。",
+    "2001 – 2007 IBM 中国最年轻的员工之一，将 IBM AIX 操作系统培训课程全部译成中文。"
   ]
 }
